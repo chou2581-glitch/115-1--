@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>115-1 社團錄取公告查詢</title>
+<style>
+:root{
+  --bg:#e9f2f8;--surface:#fdf8ea;--text:#2b3440;--muted:#667384;--border:#d3e0ea;
+  --primary:#3b7dd8;--primary-text:#fff;--hover:#f8ecc8;--row-alt:#faf1d8;--head:#d9e8f3;
+  --chip-s:88%;--chip-l:90%;--chip-tl:25%;--chip-ts:60%;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121c28;--surface:#25221b;--text:#e9eef5;--muted:#a8b3c0;--border:#3a4857;
+    --primary:#6aa6f5;--primary-text:#08111f;--hover:#383320;--row-alt:#2c281e;--head:#1f3248;
+    --chip-s:40%;--chip-l:26%;--chip-tl:88%;--chip-ts:70%;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121c28;--surface:#25221b;--text:#e9eef5;--muted:#a8b3c0;--border:#3a4857;
+  --primary:#6aa6f5;--primary-text:#08111f;--hover:#383320;--row-alt:#2c281e;--head:#1f3248;
+  --chip-s:40%;--chip-l:26%;--chip-tl:88%;--chip-ts:70%;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font-size:1.4rem;margin:0}
+.sub{color:var(--muted);font-size:.9rem;margin-top:2px}
+.btn{font:inherit;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:7px 13px;border-radius:999px;cursor:pointer;transition:.12s;white-space:nowrap}
+.btn:hover{background:var(--hover);border-color:var(--primary)}
+.btn.active{background:var(--primary);color:var(--primary-text);border-color:var(--primary);font-weight:700;box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 30%,transparent)}
+.btn .n{opacity:.7;font-size:.8em;margin-left:4px}
+.btn.reset{border-color:#d9534f;color:#d9534f}
+.btn.reset:hover{background:#d9534f;color:#fff}
+.btn.print{background:var(--primary);color:var(--primary-text);border-color:var(--primary);font-weight:700}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
+.panel h2{font-size:1rem;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.glabel{font-size:.82rem;color:var(--muted);min-width:5.5em;font-weight:700}
+.search{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--border);border-radius:10px;background:#fffdf6;color:#2b3440}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .search{background:var(--bg);color:var(--text)}}
+.search:focus{outline:2px solid var(--primary);border-color:transparent}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 2px}
+.count{font-weight:700}
+.filters-now{color:var(--muted);font-size:.9rem}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--head);position:sticky;top:0;font-size:.9rem;white-space:nowrap}
+tbody tr:nth-child(even){background:var(--row-alt)}
+td.c{white-space:nowrap}
+.chip{display:inline-flex;gap:6px;align-items:baseline;margin:2px 6px 2px 0;padding:3px 10px;border-radius:8px;font-size:.88rem;
+  background:hsl(var(--h) var(--chip-s) var(--chip-l));color:hsl(var(--h) var(--chip-ts) var(--chip-tl))}
+.chip b{font-size:.75rem;opacity:.85}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+.printhead{display:none}
+@media (max-width:600px){
+  .wrap{padding:10px}h1{font-size:1.15rem}
+  .glabel{min-width:100%}
+  th,td{padding:8px 8px}
+}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--text:#000;--muted:#333;--border:#999;--head:#eee;--row-alt:#fff;--chip-s:0%;--chip-l:94%;--chip-tl:10%;--chip-ts:0%;color-scheme:light;padding:0}
+  body{background:#fff}
+  .no-print,header.top .actions{display:none!important}
+  .wrap{padding:0;max-width:none}
+  .printhead{display:block;margin-bottom:8px}
+  .tablewrap{overflow:visible;border:none}
+  table{min-width:0;font-size:11pt}
+  th{position:static}
+  tr{break-inside:avoid}
+  .chip{border:1px solid #888}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>115-1 社團錄取公告查詢</h1>
+      <div class="sub">共 <span id="total"></span> 位學生 · 點選按鈕即可篩選，班級與社團可交叉使用</div>
+    </div>
+    <div class="actions"><button class="btn print" onclick="window.print()">🖨 列印 / 另存 PDF</button></div>
+  </header>
+
+  <div class="panel no-print">
+    <input id="q" class="search" type="search" placeholder="🔍 搜尋學生姓名或座號（例如：陳O 或 15）" autocomplete="off">
+  </div>
+
+  <div class="panel no-print">
+    <h2>班級篩選 <button class="btn reset" id="reset">↺ 一鍵重設</button></h2>
+    <div class="group" id="grades"></div>
+    <div id="classes"></div>
+  </div>
+
+  <div class="panel no-print">
+    <h2>社團種類篩選</h2>
+    <div class="group" id="clubtop"></div>
+    <div id="clubs"></div>
+  </div>
+
+  <div class="bar">
+    <div class="count" id="count"></div>
+    <div class="filters-now" id="now"></div>
+  </div>
+
+  <div class="printhead"><h1>115-1 社團錄取公告</h1><div id="phnow"></div></div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>班級</th><th>座號</th><th>學生姓名</th><th>錄取社團</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="empty" id="empty" style="display:none">查無符合條件的學生，請調整篩選或搜尋條件。</div>
+  </div>
+</div>
+
+<script>
+const DATA={"slots":[{"key":"1.社團(星期一)","label":"週一","clubs":["1-1 小提琴社","1-2 長笛＆菲菲笛","1-3 創意主題科學積木","1-4 羽球社"]},{"key":"2.社團(星期二)","label":"週二","clubs":["2-1 基礎機關王科學積木班","2-2 花式跳繩班"]},{"key":"24-1舞蹈校隊","label":"舞蹈校隊","clubs":["24-1 舞蹈校隊"]},{"key":"24-1舞蹈社團","label":"舞蹈社團","clubs":["24-1-1 舞蹈社團（1年級）","24-1-2 舞蹈社團 （2年級）","24-1-3 舞蹈社團（中年級）","24-1-4 舞蹈社團（高年級）"]},{"key":"3.社團(星期三)","label":"週三","clubs":["3-1 創意黏土","3-2 扯鈴社","3-3 羽球社","3-4 烏克麗麗"]},{"key":"4.社團(星期四)","label":"週四","clubs":["4-1 複合媒材藝術營"]},{"key":"5.社團(星期五)","label":"週五","clubs":["5-1 桌球社","5-2 圍棋社","5-3 足球社","5-4 進階機關王科學積木班"]},{"key":"245-扯鈴菁英校隊","label":"扯鈴菁英校隊","clubs":["245-扯鈴菁英校隊"]}],"rows":[[101,1,"劉O寬",[[6,"5-3 足球社"]]],[101,3,"何O軒",[[0,"1-3 創意主題科學積木"]]],[101,10,"陳O陽",[[6,"5-3 足球社"]]],[101,15,"辛O禾",[[0,"1-3 創意主題科學積木"]]],[101,16,"賴O玟",[[3,"24-1-1 舞蹈社團（1年級）"]]],[101,19,"易O芸",[[3,"24-1-1 舞蹈社團（1年級）"]]],[101,26,"潘O恩",[[3,"24-1-1 舞蹈社團（1年級）"]]],[102,4,"吳O祁",[[0,"1-3 創意主題科學積木"]]],[102,8,"邱O恩",[[6,"5-2 圍棋社"]]],[102,11,"許O誠",[[3,"24-1-1 舞蹈社團（1年級）"]]],[102,13,"賴O睿",[[0,"1-3 創意主題科學積木"],[4,"3-1 創意黏土"],[5,"4-1 複合媒材藝術營"],[6,"5-3 足球社"]]],[102,14,"黃O承",[[1,"2-1 基礎機關王科學積木班"]]],[102,19,"林O安",[[3,"24-1-1 舞蹈社團（1年級）"],[4,"3-1 創意黏土"],[5,"4-1 複合媒材藝術營"]]],[102,20,"李O瑩",[[3,"24-1-1 舞蹈社團（1年級）"]]],[102,22,"楊O潼",[[3,"24-1-1 舞蹈社團（1年級）"]]],[102,26,"莫O淇",[[3,"24-1-1 舞蹈社團（1年級）"],[4,"3-1 創意黏土"],[5,"4-1 複合媒材藝術營"],[6,"5-2 圍棋社"]]],[103,4,"董O樂",[[0,"1-3 創意主題科學積木"]]],[103,6,"廖O宇",[[0,"1-3 創意主題科學積木"]]],[103,8,"李O傑",[[6,"5-3 足球社"]]],[103,10,"廖O洹",[[0,"1-3 創意主題科學積木"]]],[103,11,"李O瑞",[[0,"1-3 創意主題科學積木"],[4,"3-1 創意黏土"],[5,"4-1 複合媒材藝術營"],[6,"5-3 足球社"]]],[103,15,"陳O潔",[[3,"24-1-1 舞蹈社團（1年級）"]]],[103,17,"曾O溱",[[4,"3-1 創意黏土"]]],[103,24,"𡍼O真",[[3,"24-1-1 舞蹈社團（1年級）"]]],[104,20,"劉O橙",[[3,"24-1-1 舞蹈社團（1年級）"]]],[104,21,"曾O棋",[[0,"1-3 創意主題科學積木"]]],[104,25,"簡O伊",[[3,"24-1-1 舞蹈社團（1年級）"]]],[105,3,"李O榮",[[6,"5-3 足球社"]]],[105,11,"柯O言",[[1,"2-1 基礎機關王科學積木班"]]],[105,22,"王O菲",[[3,"24-1-1 舞蹈社團（1年級）"]]],[105,25,"張O茹",[[3,"24-1-1 舞蹈社團（1年級）"],[5,"4-1 複合媒材藝術營"]]],[201,1,"吳O綱",[[4,"3-2 扯鈴社"],[6,"5-3 足球社"]]],[201,6,"林O澈",[[6,"5-3 足球社"]]],[201,9,"賴O碩",[[4,"3-1 創意黏土"],[6,"5-3 足球社"]]],[201,11,"陳O善",[[4,"3-2 扯鈴社"]]],[201,19,"葉O甯",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[201,21,"李O霓",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[201,22,"廖O茹",[[0,"1-2 長笛＆菲菲笛"]]],[201,24,"楊O喬",[[0,"1-1 小提琴社"],[3,"24-1-2 舞蹈社團 （2年級）"]]],[202,8,"黃O宥",[[6,"5-3 足球社"]]],[202,9,"梁O阡",[[1,"2-2 花式跳繩班"],[6,"5-3 足球社"]]],[202,16,"廖O玟",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[202,18,"陳O安",[[6,"5-3 足球社"]]],[202,20,"馮O臻",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[202,22,"詹O臻",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[203,3,"郭O宏",[[6,"5-3 足球社"]]],[203,4,"洪O騏",[[1,"2-2 花式跳繩班"],[6,"5-3 足球社"]]],[203,6,"練O恩",[[6,"5-3 足球社"]]],[203,9,"林O楷",[[1,"2-2 花式跳繩班"]]],[203,12,"林O絡",[[0,"1-3 創意主題科學積木"]]],[203,13,"余O名",[[6,"5-3 足球社"]]],[203,14,"劉O昀",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[203,18,"劉O捷",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[203,19,"鄭O恩",[[3,"24-1-2 舞蹈社團 （2年級）"],[4,"3-1 創意黏土"],[5,"4-1 複合媒材藝術營"]]],[203,20,"王O儒",[[4,"3-2 扯鈴社"]]],[204,6,"柯O宇",[[1,"2-1 基礎機關王科學積木班"]]],[204,7,"劉O鋒",[[4,"3-2 扯鈴社"]]],[204,8,"丁O約",[[0,"1-3 創意主題科學積木"]]],[204,11,"蘇O源",[[4,"3-2 扯鈴社"]]],[204,14,"程O心",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[204,16,"張O婷",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[204,19,"蔡O儀",[[4,"3-1 創意黏土"]]],[204,23,"謝O宸",[[0,"1-3 創意主題科學積木"],[1,"2-2 花式跳繩班"]]],[204,24,"吳O恬",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[205,3,"黃O恩",[[1,"2-2 花式跳繩班"],[6,"5-3 足球社"]]],[205,9,"楊O臣",[[0,"1-3 創意主題科學積木"],[4,"3-2 扯鈴社"],[6,"5-3 足球社"]]],[205,10,"陳O樂",[[0,"1-3 創意主題科學積木"]]],[205,14,"江O忻",[[1,"2-2 花式跳繩班"]]],[205,15,"柯O甯",[[0,"1-2 長笛＆菲菲笛"],[1,"2-2 花式跳繩班"]]],[205,18,"黃O渝",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[205,19,"洪O欣",[[5,"4-1 複合媒材藝術營"]]],[205,21,"簡O樂",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[205,23,"鄭O喬",[[4,"3-1 創意黏土"]]],[205,25,"吳O蓶",[[4,"3-1 創意黏土"],[5,"4-1 複合媒材藝術營"]]],[206,3,"賴O光",[[0,"1-3 創意主題科學積木"],[4,"3-1 創意黏土"],[6,"5-3 足球社"]]],[206,7,"李O澄",[[0,"1-3 創意主題科學積木"]]],[206,8,"范O崢",[[1,"2-2 花式跳繩班"]]],[206,9,"嚴O洋",[[4,"3-1 創意黏土"]]],[206,11,"尹O彥",[[4,"3-1 創意黏土"],[6,"5-3 足球社"]]],[206,12,"尹O彥",[[4,"3-1 創意黏土"],[6,"5-3 足球社"]]],[206,18,"范O蓉",[[1,"2-2 花式跳繩班"]]],[206,19,"鄭O唯",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[206,22,"蘇O羽",[[3,"24-1-2 舞蹈社團 （2年級）"]]],[301,2,"賴O諺",[[4,"3-2 扯鈴社"],[6,"5-3 足球社"]]],[301,3,"曾O維",[[7,"245-扯鈴菁英校隊"]]],[301,7,"張O維",[[0,"1-4 羽球社"]]],[301,16,"鐘O蓁",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[301,17,"鄭O希",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"],[4,"3-4 烏克麗麗"]]],[301,25,"鍾O霓",[[4,"3-2 扯鈴社"]]],[302,2,"陳O睎",[[0,"1-4 羽球社"],[1,"2-2 花式跳繩班"],[4,"3-2 扯鈴社"],[7,"245-扯鈴菁英校隊"]]],[302,6,"張O軍",[[4,"3-3 羽球社"]]],[302,11,"蔡o宇",[[6,"5-3 足球社"]]],[302,16,"朱O云",[[0,"1-2 長笛＆菲菲笛"],[5,"4-1 複合媒材藝術營"]]],[302,18,"張O妍",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[302,20,"蔡O誼",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[302,21,"林O恩",[[4,"3-1 創意黏土"]]],[302,22,"江O瑩",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[302,23,"李O萲",[[6,"5-2 圍棋社"],[7,"245-扯鈴菁英校隊"]]],[303,1,"申O榕",[[6,"5-3 足球社"]]],[303,10,"廖O皓",[[1,"2-1 基礎機關王科學積木班"],[6,"5-3 足球社"]]],[303,13,"劉O緹",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[303,14,"林O帆",[[4,"3-1 創意黏土"],[6,"5-1 桌球社"]]],[303,16,"周O妤",[[1,"2-2 花式跳繩班"]]],[303,23,"林O旬",[[4,"3-4 烏克麗麗"]]],[304,2,"黃O宇",[[7,"245-扯鈴菁英校隊"]]],[304,3,"范O甯",[[6,"5-3 足球社"]]],[304,5,"孫O傑",[[6,"5-1 桌球社"]]],[304,9,"洪O億",[[1,"2-1 基礎機關王科學積木班"],[5,"4-1 複合媒材藝術營"]]],[304,13,"王O臻",[[4,"3-2 扯鈴社"]]],[304,14,"楊O亭",[[4,"3-2 扯鈴社"]]],[304,23,"陳O澄",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[304,24,"許O真",[[4,"3-3 羽球社"]]],[305,4,"徐O鎰",[[1,"2-1 基礎機關王科學積木班"]]],[305,5,"黃O凱",[[1,"2-1 基礎機關王科學積木班"]]],[305,9,"石O恆",[[6,"5-2 圍棋社"]]],[305,15,"吳O羲",[[5,"4-1 複合媒材藝術營"]]],[305,16,"林O婕",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[305,20,"黃O菲",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[306,1,"黃O碩",[[0,"1-4 羽球社"]]],[306,5,"莫O宇",[[4,"3-1 創意黏土"],[5,"4-1 複合媒材藝術營"]]],[306,7,"沈O佑",[[1,"2-2 花式跳繩班"]]],[306,8,"張O皓",[[7,"245-扯鈴菁英校隊"]]],[306,12,"葉O立",[[1,"2-2 花式跳繩班"],[6,"5-4 進階機關王科學積木班"],[7,"245-扯鈴菁英校隊"]]],[306,13,"顏O羽",[[4,"3-2 扯鈴社"]]],[306,22,"賴O喬",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[306,23,"周O圻",[[3,"24-1-3 舞蹈社團（中年級）"]]],[306,24,"黃O晴",[[1,"2-2 花式跳繩班"]]],[306,26,"張O菲",[[7,"245-扯鈴菁英校隊"]]],[401,10,"張O齊",[[1,"2-1 基礎機關王科學積木班"],[4,"3-1 創意黏土"],[6,"5-1 桌球社"]]],[401,13,"廖O勛",[[4,"3-3 羽球社"]]],[401,14,"蔡O龍",[[4,"3-2 扯鈴社"],[7,"245-扯鈴菁英校隊"]]],[401,15,"楊O綺",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[401,16,"周O妍",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[401,18,"黃O寧",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[401,28,"趙O心",[[0,"1-4 羽球社"],[6,"5-2 圍棋社"]]],[402,9,"高O宇",[[1,"2-1 基礎機關王科學積木班"],[6,"5-3 足球社"],[7,"245-扯鈴菁英校隊"]]],[402,13,"王O禾",[[0,"1-4 羽球社"]]],[402,14,"柳O晰",[[6,"5-4 進階機關王科學積木班"],[7,"245-扯鈴菁英校隊"]]],[402,22,"余O芮",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[402,28,"王O函",[[1,"2-2 花式跳繩班"],[6,"5-3 足球社"]]],[403,19,"陳O竫",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[403,20,"陳O妍",[[1,"2-2 花式跳繩班"]]],[403,24,"柯O希",[[7,"245-扯鈴菁英校隊"]]],[403,26,"董O希",[[0,"1-1 小提琴社"]]],[404,1,"劉O廷",[[4,"3-3 羽球社"]]],[404,2,"徐O承",[[0,"1-4 羽球社"],[4,"3-2 扯鈴社"]]],[404,6,"鄭O浩",[[6,"5-1 桌球社"]]],[404,8,"黃O碩",[[6,"5-1 桌球社"]]],[404,11,"劉O輔",[[1,"2-1 基礎機關王科學積木班"]]],[404,12,"何O羲",[[4,"3-2 扯鈴社"],[7,"245-扯鈴菁英校隊"]]],[404,19,"陳O妍",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[404,21,"郭O瑀",[[3,"24-1-3 舞蹈社團（中年級）"]]],[404,23,"呂O玲",[[1,"2-2 花式跳繩班"]]],[404,28,"賴O彤",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[405,1,"黃O綸",[[7,"245-扯鈴菁英校隊"]]],[405,5,"黃O修",[[4,"3-3 羽球社"]]],[405,7,"周O辰",[[7,"245-扯鈴菁英校隊"]]],[405,13,"謝O軒",[[4,"3-3 羽球社"]]],[405,14,"林O璿",[[4,"3-3 羽球社"]]],[405,17,"廖O瑜",[[7,"245-扯鈴菁英校隊"]]],[405,18,"董O孜",[[1,"2-2 花式跳繩班"],[4,"3-2 扯鈴社"],[7,"245-扯鈴菁英校隊"]]],[405,19,"林O紾",[[6,"5-2 圍棋社"]]],[405,21,"林O妡",[[1,"2-2 花式跳繩班"],[7,"245-扯鈴菁英校隊"]]],[406,2,"張O則",[[1,"2-2 花式跳繩班"],[4,"3-2 扯鈴社"],[6,"5-4 進階機關王科學積木班"],[7,"245-扯鈴菁英校隊"]]],[406,4,"洪O賢",[[1,"2-1 基礎機關王科學積木班"],[4,"3-4 烏克麗麗"],[6,"5-3 足球社"]]],[406,5,"王O學",[[1,"2-1 基礎機關王科學積木班"],[4,"3-3 羽球社"]]],[406,8,"盧O塏",[[1,"2-1 基礎機關王科學積木班"]]],[406,9,"張O毓",[[6,"5-1 桌球社"]]],[406,17,"簡O昀",[[1,"2-1 基礎機關王科學積木班"]]],[406,19,"黃O歆",[[0,"1-2 長笛＆菲菲笛"],[3,"24-1-3 舞蹈社團（中年級）"]]],[406,20,"陳O儀",[[1,"2-1 基礎機關王科學積木班"]]],[406,25,"林O娳",[[4,"3-3 羽球社"],[5,"4-1 複合媒材藝術營"]]],[406,27,"彭O容",[[2,"24-1 舞蹈校隊"],[3,"24-1-3 舞蹈社團（中年級）"]]],[501,7,"郭O村",[[6,"5-4 進階機關王科學積木班"]]],[501,10,"周O廷",[[6,"5-1 桌球社"]]],[501,13,"林O棋",[[6,"5-1 桌球社"]]],[501,19,"孫O鎂",[[6,"5-1 桌球社"]]],[501,22,"龔O媜",[[4,"3-2 扯鈴社"]]],[501,23,"張O嫚",[[7,"245-扯鈴菁英校隊"]]],[501,25,"鄭O穎",[[4,"3-4 烏克麗麗"]]],[501,27,"丁O瑄",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[502,8,"王O勳",[[1,"2-2 花式跳繩班"]]],[502,13,"蔡O宸",[[6,"5-4 進階機關王科學積木班"]]],[502,16,"趙O霓",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[503,3,"林O宇",[[4,"3-3 羽球社"]]],[503,5,"陳O宇",[[7,"245-扯鈴菁英校隊"]]],[503,6,"李O宇",[[7,"245-扯鈴菁英校隊"]]],[503,12,"許O端",[[6,"5-4 進階機關王科學積木班"]]],[503,17,"黃O晴",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[503,18,"張O荺",[[3,"24-1-4 舞蹈社團（高年級）"]]],[503,20,"黃O芸",[[6,"5-1 桌球社"]]],[503,24,"陳O穎",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[503,26,"藍O婷",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[503,27,"陳O瑄",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[504,10,"柯O庭",[[6,"5-4 進階機關王科學積木班"]]],[504,18,"劉O嫣",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[504,20,"鍾O希",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[504,23,"陳O佳",[[7,"245-扯鈴菁英校隊"]]],[504,24,"施O欣",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[505,1,"黃O祺",[[5,"4-1 複合媒材藝術營"]]],[505,6,"何O澄",[[7,"245-扯鈴菁英校隊"]]],[505,7,"丁O言",[[0,"1-4 羽球社"]]],[505,8,"陳O安",[[6,"5-4 進階機關王科學積木班"]]],[505,11,"黃O懿",[[0,"1-4 羽球社"]]],[505,12,"林O彥",[[1,"2-2 花式跳繩班"],[4,"3-3 羽球社"]]],[505,13,"蕭O岳",[[6,"5-4 進階機關王科學積木班"]]],[505,15,"羅O平",[[4,"3-2 扯鈴社"],[7,"245-扯鈴菁英校隊"]]],[505,20,"李O軒",[[4,"3-3 羽球社"]]],[505,23,"李O安",[[4,"3-3 羽球社"]]],[505,25,"何O孜",[[7,"245-扯鈴菁英校隊"]]],[505,27,"程O嘉",[[6,"5-1 桌球社"]]],[506,5,"徐O熙",[[7,"245-扯鈴菁英校隊"]]],[506,14,"謝O汯",[[6,"5-1 桌球社"]]],[506,18,"石O禾",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[506,20,"白O禎",[[6,"5-1 桌球社"]]],[506,24,"邱O恩",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[601,1,"謝O宸",[[7,"245-扯鈴菁英校隊"]]],[601,5,"羅O傑",[[4,"3-2 扯鈴社"],[7,"245-扯鈴菁英校隊"]]],[601,7,"張O佑",[[6,"5-4 進階機關王科學積木班"]]],[602,13,"陳O元",[[0,"1-4 羽球社"]]],[602,18,"紀O穎",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[603,5,"林O騏",[[5,"4-1 複合媒材藝術營"]]],[603,10,"陳O睿",[[4,"3-4 烏克麗麗"]]],[603,14,"王O儀",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[603,15,"謝O姍",[[6,"5-1 桌球社"]]],[603,18,"詹O茵",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[603,21,"林O芸",[[0,"1-1 小提琴社"]]],[603,26,"張O琳",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[604,5,"張O晉",[[4,"3-2 扯鈴社"]]],[604,9,"趙O程",[[4,"3-3 羽球社"]]],[604,14,"蔡O佑",[[4,"3-2 扯鈴社"],[7,"245-扯鈴菁英校隊"]]],[604,24,"蔡O喬",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[605,2,"許O皓",[[6,"5-2 圍棋社"]]],[605,10,"王O為",[[7,"245-扯鈴菁英校隊"]]],[605,11,"古O宇",[[4,"3-2 扯鈴社"],[7,"245-扯鈴菁英校隊"]]],[605,14,"洪O昀",[[4,"3-2 扯鈴社"],[7,"245-扯鈴菁英校隊"]]],[605,15,"蔡O玹",[[1,"2-2 花式跳繩班"],[6,"5-1 桌球社"]]],[605,21,"邱O庭",[[4,"3-2 扯鈴社"],[7,"245-扯鈴菁英校隊"]]],[606,12,"陳O睿",[[0,"1-4 羽球社"]]],[606,15,"魏O萱",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"],[6,"5-4 進階機關王科學積木班"]]],[606,21,"王O蓁",[[4,"3-2 扯鈴社"],[7,"245-扯鈴菁英校隊"]]],[606,22,"林O岑",[[2,"24-1 舞蹈校隊"],[3,"24-1-4 舞蹈社團（高年級）"]]],[606,26,"周O驊",[[4,"3-2 扯鈴社"],[7,"245-扯鈴菁英校隊"]]],[606,27,"蕭O光",[[6,"5-4 進階機關王科學積木班"]]],[607,5,"江O穎",[[6,"5-4 進階機關王科學積木班"]]],[607,6,"朱O佶",[[6,"5-4 進階機關王科學積木班"],[7,"245-扯鈴菁英校隊"]]],[607,14,"謝O倍",[[4,"3-4 烏克麗麗"]]],[607,17,"施O函",[[0,"1-1 小提琴社"]]],[607,20,"趙O甯",[[6,"5-1 桌球社"]]],[607,21,"劉O辛",[[4,"3-3 羽球社"]]]]};
+const slots=DATA.slots, rows=DATA.rows;
+const hues=[210,160,290,330,35,5,120,250];
+const state={grade:null,cls:null,slot:null,club:null,q:''};
+const $=id=>document.getElementById(id);
+const gradeName=['一','二','三','四','五','六'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('total').textContent=rows.length;
+
+function btn(label,n,active,fn,cls=''){
+  const b=document.createElement('button');
+  b.className='btn '+cls+(active?' active':'');
+  b.innerHTML=esc(label)+(n!=null?'<span class="n">'+n+'</span>':'');
+  b.onclick=fn;return b;
+}
+const gradeOf=c=>Math.floor(c/100);
+const allClasses=[...new Set(rows.map(r=>r[0]))].sort((a,b)=>a-b);
+
+function match(r,skip){
+  const [c,s,n,cl]=r;
+  if(skip!=='class'){
+    if(state.grade&&gradeOf(c)!==state.grade)return false;
+    if(state.cls&&c!==state.cls)return false;
+  }
+  if(skip!=='club'){
+    if(state.club&&!cl.some(x=>x[1]===state.club))return false;
+    if(state.slot!==null&&!cl.some(x=>x[0]===state.slot))return false;
+  }
+  const q=state.q.trim();
+  if(q){
+    if(/^\d+$/.test(q)){ if(!(String(s)===q||String(c).startsWith(q)))return false; }
+    else if(!n.includes(q))return false;
+  }
+  return true;
+}
+
+function renderControls(){
+  const g=$('grades');g.innerHTML='';
+  g.appendChild(btn('全部班級',rows.filter(r=>match(r,'class')).length,!state.grade&&!state.cls,()=>{state.grade=null;state.cls=null;render()}));
+  for(let i=1;i<=6;i++){
+    const n=rows.filter(r=>gradeOf(r[0])===i&&match(r,'class')).length;
+    g.appendChild(btn(gradeName[i-1]+'年級',n,state.grade===i&&!state.cls,()=>{state.grade=i;state.cls=null;render()}));
+  }
+  const cs=$('classes');cs.innerHTML='';
+  for(let i=1;i<=6;i++){
+    const row=document.createElement('div');row.className='group';
+    const l=document.createElement('span');l.className='glabel';l.textContent=gradeName[i-1]+'年級';row.appendChild(l);
+    allClasses.filter(c=>gradeOf(c)===i).forEach(c=>{
+      const n=rows.filter(r=>r[0]===c&&match(r,'class')).length;
+      row.appendChild(btn(String(c),n,state.cls===c,()=>{state.cls=(state.cls===c?null:c);state.grade=state.cls?gradeOf(c):null;render()}));
+    });
+    cs.appendChild(row);
+  }
+  const t=$('clubtop');t.innerHTML='';
+  t.appendChild(btn('全部社團',rows.filter(r=>match(r,'club')).length,state.slot===null&&!state.club,()=>{state.slot=null;state.club=null;render()}));
+  const cc=$('clubs');cc.innerHTML='';
+  slots.forEach((s,i)=>{
+    const row=document.createElement('div');row.className='group';
+    const l=document.createElement('span');l.className='glabel';l.textContent=s.label;row.appendChild(l);
+    const nAll=rows.filter(r=>r[3].some(x=>x[0]===i)&&match(r,'club')).length;
+    const multi=s.clubs.length>1||s.clubs[0]!==s.label;
+    row.appendChild(btn('整個'+s.label,nAll,state.slot===i&&!state.club,()=>{state.slot=(state.slot===i&&!state.club)?null:i;state.club=null;render()}));
+    if(multi) s.clubs.forEach(name=>{
+      const n=rows.filter(r=>r[3].some(x=>x[1]===name)&&match(r,'club')).length;
+      row.appendChild(btn(name,n,state.club===name,()=>{state.club=(state.club===name?null:name);state.slot=null;render()}));
+    });
+    cc.appendChild(row);
+  });
+}
+
+function describe(){
+  const p=[];
+  if(state.cls)p.push('班級：'+state.cls);else if(state.grade)p.push('班級：'+gradeName[state.grade-1]+'年級');
+  if(state.club)p.push('社團：'+state.club);else if(state.slot!==null)p.push('社團：'+slots[state.slot].label+'全部');
+  if(state.q.trim())p.push('搜尋：“'+state.q.trim()+'”');
+  return p.length?p.join(' ｜ '):'顯示全部班級與社團';
+}
+
+function render(){
+  renderControls();
+  const list=rows.filter(r=>match(r));
+  $('count').textContent='共 '+list.length+' 人';
+  const d=describe();$('now').textContent=d;$('phnow').textContent=d+'（共 '+list.length+' 人）';
+  $('tb').innerHTML=list.map(r=>'<tr><td class="c">'+r[0]+'</td><td class="c">'+r[1]+'</td><td class="c"><b>'+esc(r[2])+'</b></td><td>'+
+    r[3].map(x=>'<span class="chip" style="--h:'+hues[x[0]]+'"><b>'+slots[x[0]].label+'</b>'+esc(x[1])+'</span>').join('')+'</td></tr>').join('');
+  $('empty').style.display=list.length?'none':'block';
+}
+$('q').addEventListener('input',e=>{state.q=e.target.value;render()});
+$('reset').onclick=()=>{state.grade=state.cls=state.slot=state.club=null;state.q='';$('q').value='';render()};
+render();
+</script>
+</body>
+</html>
